@@ -32,7 +32,7 @@ Chosen Model to Improve: Timeseries_Weather_Forecasting
 
 Reasoning: While the timeseries classification transformer model is already highly robust and performing exceptionally well in its target application, this weather forecasting model is still in a basic form and requires significant improvements to be practical. Choosing to focus on this weather forecasting model allows for a much higher margin of improvement and provides a clear, valuable opportunity to develop more advanced and accurate forecasting techniques.
 
-- **Imrpoved Model #1**:
+- **Changed Model #1**:
 
 - **Stacked Architecture:** Added a second LSTM layer to capture deeper sequential relationships.
 - **Increased Hidden Size:** Upgraded the first layer's hidden state to 64 units.
@@ -43,10 +43,29 @@ Reasoning: While the timeseries classification transformer model is already high
 
   <img width="462" height="366" alt="image" src="https://github.com/user-attachments/assets/0752ad5a-b662-4511-951d-9492d9359679" />
 
-- **Imrpoved Model #2*: 
+- **Changed Model #2*:
 
+- Stacked LSTMs: (Two layered configuration with 64 and 32 units)
+Dropout Regularization: (0.2 rate added to prevent overfitting)
+Scaled Batch Size: (Increased to 512 for steadier gradients)
+Optimized Learning Rate: (Set to 0.001 with the Adam optimizer)
+
+<img width="485" height="210" alt="image" src="https://github.com/user-attachments/assets/9d050108-9d39-449f-b6db-c14e799ee9e5" />
+
+<img width="462" height="361" alt="image" src="https://github.com/user-attachments/assets/b1ac6da8-1879-480c-a44c-ce0cb16269dd" />
 
 ## # Task #3 - Benchmark Summary 
+
+### Model Performance Benchmarks
+
+| Model Configuration | Training Loss (MSE) | Validation Loss (MSE) |
+| :--- | :---: | :---: |
+| **Baseline Model** (Single LSTM, Batch 256, LR 0.001) | 0.1004 | 0.1274 |
+| **Improved Model 1** (Stacked LSTM, Batch 128, LR 0.0005) | 0.1002 | 0.1118 |
+| **Improved Model 2** (Stacked LSTM + Dropout, Batch 512, LR 0.001) | 0.1225 | 0.1344 |
+
+<img width="1259" height="343" alt="image" src="https://github.com/user-attachments/assets/33bf3b07-3919-4e5f-a73d-e0b22644fc6f" />
+
 
 
 ## # Task #4 - Analysis and Reflection Questions 
@@ -56,6 +75,19 @@ Reasoning: While the timeseries classification transformer model is already high
 I found the timeseries weather forecasting model much easier to understand because its baseline architecture is completely barebones and straightforward, unlike the highly complex, fully built-out transformer classification model. Additionally, this notebook includes excellent visual data preprocessing steps, which allowed me to intuitively grasp the relationships within the dataset before feeding it into the network. Ultimately, because the current LSTM model's performance still has significant room for growth, it provides a much clearer and more accessible pathway for making meaningful structural improvements.
 
 • What improvement did you try, and what did you learn from it?
+
+Model Complexity & Depth: Expanded the neural architecture from a single LSTM layer (baseline) to stacked configurations (both Improved Models) to enable learning deeper spatial-temporal hierarchies.
+Regularization & Generalization: Introduced dropout masks (Model 2) to mitigate overfitting during deeper feature extraction.
+Optimization Scale: Tuned the training dynamics by adjusting step-size parameters (lowering the learning rate in Model 1) and scaling the batch sizes (from 256 down to 128 for Model 1, and up to 512 for Model 2) to stabilize training trajectories.
+
+Final Reflections
+In this notebook, we designed and executed multiple experiments with different LSTM model configurations to forecast weather parameters. Here are the core insights from our benchmark comparison:
+
+**Diminishing Returns with Complexity:** Stacking more LSTM layers (as done in both Improved Model 1 and Improved Model 2) did not produce significant benefits compared to our simple single-layer Baseline Model. Timeseries datasets with stable, periodic structural variations like temperature often benefit more from shallow models that resist memorization.
+
+**Generalization and regularization:** In Improved Model 2, we introduced Dropout to address potential overfitting. However, this addition increased training loss and failed to consistently outshine the simpler models, indicating that regularization did not add value for this scale of dataset and forecasting horizon.
+
+**Hyperparameter Sensitivity**: Modifying batch sizes and learning rates resulted in different convergence profiles, yet ultimately yielded marginal variation in validation loss. This reveals that the model architecture and hyperparameter choices have hit a performance plateau, suggesting that future improvements might require structural changes (such as transformer attention-based models) or richer feature engineering rather than stacking more traditional recurrent layers.
 
 
 
