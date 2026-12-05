@@ -28,6 +28,23 @@ Without any hyperparameter tuning, the model effectively captures patterns in th
 
 ## # Task #2 - Improvement Tasks
 
+Chosen Model to Improve: Timeseries_Weather_Forecasting
+
+Reasoning: While the timeseries classification transformer model is already highly robust and performing exceptionally well in its target application, this weather forecasting model is still in a basic form and requires significant improvements to be practical. Choosing to focus on this weather forecasting model allows for a much higher margin of improvement and provides a clear, valuable opportunity to develop more advanced and accurate forecasting techniques.
+
+- **Imrpoved Model #1**:
+
+• **Stacked Architecture:** Added a second LSTM layer to capture deeper sequential relationships.
+• **Increased Hidden Size:** Upgraded the first layer's hidden state to 64 units.
+• **Reduced Learning Rate:** Adjusted to 0.0005 for more stable, granular convergence.
+• **Optimized Batch Size:** Switched to a batch size of 128 to improve gradient resolution.
+  
+<img width="490" height="162" alt="image" src="https://github.com/user-attachments/assets/95b193bf-87c5-4d35-ae48-b4f33d71eaba" />
+
+  <img width="462" height="366" alt="image" src="https://github.com/user-attachments/assets/0752ad5a-b662-4511-951d-9492d9359679" />
+
+- **Imrpoved Model #2*: 
+
 
 ## # Task #3 - Benchmark Summary 
 
@@ -36,7 +53,10 @@ Without any hyperparameter tuning, the model effectively captures patterns in th
 
 • Which model did you find easier to understand and why?
 
+I found the timeseries weather forecasting model much easier to understand because its baseline architecture is completely barebones and straightforward, unlike the highly complex, fully built-out transformer classification model. Additionally, this notebook includes excellent visual data preprocessing steps, which allowed me to intuitively grasp the relationships within the dataset before feeding it into the network. Ultimately, because the current LSTM model's performance still has significant room for growth, it provides a much clearer and more accessible pathway for making meaningful structural improvements.
 
 • What improvement did you try, and what did you learn from it?
+
+
 
 
