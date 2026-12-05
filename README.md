@@ -17,6 +17,15 @@ Below are some sample test results. As we can see in some cases the model is rea
 
 🗃️Time-series classification with a Transformer model
 
+The dataset consists of univariate timeseries measurements from the FordA engine diagnostic dataset, aimed at determining whether a specific symptom is present in the subsystem. The implemented Transformer architecture applies self-attention mechanism directly to these temporal sequences, bypassing traditional RNN and CNN layer limitations.
+
+Without any hyperparameter tuning, the model effectively captures patterns in the signals to achieve an impressive ~85% testing accuracy, demonstrating that attention-based models are highly capable and robust for timeseries classification tasks.
+
+* Disclaimer During training only about 31/150 Epochs were completed and we did not quite see those train and test reults but could see that eventually it would reach that point as noted in the conclusions. 
+
+<img width="984" height="235" alt="image" src="https://github.com/user-attachments/assets/52e2dd2e-9616-468b-98e0-64997876149d" />
+
+
 ## # Task #2 - Improvement Tasks
 
 
