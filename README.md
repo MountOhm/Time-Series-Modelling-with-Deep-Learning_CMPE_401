@@ -8,7 +8,7 @@ Data Sample:
 <img width="858" height="661" alt="image" src="https://github.com/user-attachments/assets/3cec09ca-5511-4aea-9d27-d4608439ee82" />
 
 Train and Validation Results:
-Overall, the baseline model isn't quite perfect here. Its results aren't really that great, and we are still getting a validation loss of around 0.14 and a training loss of 0.10. 
+Overall, the baseline model isn't quite perfect here. Its results are ok but there is some room to improve, and we are still getting a validation loss of around 0.14 and a training loss of 0.10. 
 <img width="465" height="369" alt="image" src="https://github.com/user-attachments/assets/6d0e360c-5a05-4f7d-9f2f-3ca3b0ed0572" />
 
 Test Results: 
