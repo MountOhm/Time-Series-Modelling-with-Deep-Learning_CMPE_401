@@ -70,11 +70,11 @@ Reasoning: While the timeseries classification transformer model is already high
 
 ## # Task #4 - Analysis and Reflection Questions 
 
-• Which model did you find easier to understand and why?
+**• Which model did you find easier to understand and why?**
 
 I found the timeseries weather forecasting model much easier to understand because its baseline architecture is completely barebones and straightforward, unlike the highly complex, fully built-out transformer classification model. Additionally, this notebook includes excellent visual data preprocessing steps, which allowed me to intuitively grasp the relationships within the dataset before feeding it into the network. Ultimately, because the current LSTM model's performance still has significant room for growth, it provides a much clearer and more accessible pathway for making meaningful structural improvements.
 
-• What improvement did you try, and what did you learn from it?
+**• What improvement did you try, and what did you learn from it?**
 
 Model Complexity & Depth: Expanded the neural architecture from a single LSTM layer (baseline) to stacked configurations (both Improved Models) to enable learning deeper spatial-temporal hierarchies.
 Regularization & Generalization: Introduced dropout masks (Model 2) to mitigate overfitting during deeper feature extraction.
