@@ -30,7 +30,7 @@ Without any hyperparameter tuning, the model effectively captures patterns in th
 
 Chosen Model to Improve: Timeseries_Weather_Forecasting
 
-Reasoning: While the timeseries classification transformer model is already highly robust and performing exceptionally well in its target application, this weather forecasting model is still in a basic form and requires significant improvements to be practical. Choosing to focus on this weather forecasting model allows for a much higher margin of improvement and provides a clear, valuable opportunity to develop more advanced and accurate forecasting techniques.
+Reasoning: While the timeseries classification transformer model is already highly robust and performing exceptionally well in its target application, this weather forecasting model is still in a basic form and requires some improvements to be more practical. Choosing to focus on this weather forecasting model allows for a much higher margin of improvement and provides a clear, valuable opportunity to develop more advanced and accurate forecasting techniques.
 
 - **Changed Model #1**:
 
