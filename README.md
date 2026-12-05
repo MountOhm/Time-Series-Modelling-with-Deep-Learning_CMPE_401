@@ -1,9 +1,8 @@
 # Time-Series-Modelling-with-Deep-Learning_CMPE_401
-# Instructor-Defined Project #2
 
 ## Task #1 - Reproduce the Baseline and Observations 
 
-Time-Series Weather Forecasting
+⛅Time-Series Weather Forecasting
 
 Data Sample:
 <img width="858" height="661" alt="image" src="https://github.com/user-attachments/assets/3cec09ca-5511-4aea-9d27-d4608439ee82" />
@@ -16,7 +15,7 @@ Test Results:
 Below are some sample test results. As we can see in some cases the model is really close to the actual target, while in some cases it is quite off and definitely has some room to improve. 
 <img width="460" height="764" alt="image" src="https://github.com/user-attachments/assets/bf8df658-2c44-433c-9b73-6cc64f978aa6" />
 
-
+🗃️Time-series classification with a Transformer model
 
 ## # Task #2 - Improvement Tasks
 
