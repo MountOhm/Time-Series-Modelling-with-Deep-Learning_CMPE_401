@@ -34,10 +34,10 @@ Reasoning: While the timeseries classification transformer model is already high
 
 - **Imrpoved Model #1**:
 
-• **Stacked Architecture:** Added a second LSTM layer to capture deeper sequential relationships.
-• **Increased Hidden Size:** Upgraded the first layer's hidden state to 64 units.
-• **Reduced Learning Rate:** Adjusted to 0.0005 for more stable, granular convergence.
-• **Optimized Batch Size:** Switched to a batch size of 128 to improve gradient resolution.
+- **Stacked Architecture:** Added a second LSTM layer to capture deeper sequential relationships.
+- **Increased Hidden Size:** Upgraded the first layer's hidden state to 64 units.
+- **Reduced Learning Rate:** Adjusted to 0.0005 for more stable, granular convergence.
+- **Optimized Batch Size:** Switched to a batch size of 128 to improve gradient resolution.
   
 <img width="490" height="162" alt="image" src="https://github.com/user-attachments/assets/95b193bf-87c5-4d35-ae48-b4f33d71eaba" />
 
