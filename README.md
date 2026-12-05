@@ -43,12 +43,12 @@ Reasoning: While the timeseries classification transformer model is already high
 
   <img width="462" height="366" alt="image" src="https://github.com/user-attachments/assets/0752ad5a-b662-4511-951d-9492d9359679" />
 
-- **Changed Model #2*:
+- **Changed Model #2**:
 
-- Stacked LSTMs: (Two layered configuration with 64 and 32 units)
-Dropout Regularization: (0.2 rate added to prevent overfitting)
-Scaled Batch Size: (Increased to 512 for steadier gradients)
-Optimized Learning Rate: (Set to 0.001 with the Adam optimizer)
+- **Stacked LSTMs:** (Two layered configuration with 64 and 32 units)
+- **Dropout Regularization:** (0.2 rate added to prevent overfitting)
+- **Scaled Batch Size:** (Increased to 512 for steadier gradients)
+- **Optimized Learning Rate:** (Set to 0.001 with the Adam optimizer)
 
 <img width="485" height="210" alt="image" src="https://github.com/user-attachments/assets/9d050108-9d39-449f-b6db-c14e799ee9e5" />
 
