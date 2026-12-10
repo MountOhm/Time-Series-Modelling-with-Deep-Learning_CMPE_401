@@ -1,7 +1,7 @@
 # Time-Series-Modelling-with-Deep-Learning_CMPE_401
 
 ```mermaid
-flowchart TD
+flowchart LR
     %% Global Styling
     classDef data fill:#E8F5E9,stroke:#2E7D32,stroke-width:2px,color:#000;
     classDef clean fill:#E3F2FD,stroke:#1565C0,stroke-width:2px,color:#000;
@@ -9,59 +9,70 @@ flowchart TD
     classDef rl fill:#EDE7F6,stroke:#4527A0,stroke-width:2px,color:#000;
     classDef summary fill:#ECEFF1,stroke:#37474F,stroke-width:2px,color:#000;
 
-    %% Part 0: Data Setup
-    subgraph P0 [Part 0: Data Setup & Preprocessing]
-        A[Raw Zip File: plates.zip] --> B[Unzip to Local Storage]
-        B --> C[train_generator <br/> Clean Images]
-        B --> D[test_generator <br/> Validation/Test Splits]
+    %% Column 1: Data Setup
+    subgraph P0 [Part 0: Data Setup]
+        direction TB
+        A[Raw Zip: plates.zip] --> B[Unzip Locally]
+        B --> C[train_generator<br/>Clean Images]
+        B --> D[test_generator<br/>Val / Test Splits]
     end
-    class P0,A,B,C,D data;
 
-    %% Training Streams
-    C --> Stream1[Stream A: Clean Baseline Models]
-    C --> PreprocessBlur[Apply Heavy Gaussian Blur <br/> Kernels 7, 11, 15] 
-    PreprocessBlur --> Stream2[Stream B: Blurred Robustness Models]
-    C --> Stream3[Stream C: Reinforcement Learning Bandits]
-    PreprocessBlur --> Stream3
-
-    %% Stream 1: Clean Models
-    subgraph S1 [Stream A: Clean Data CNNs]
-        Stream1 --> M10[Model 1.0 <br/> Simple Conv + Flatten]
-        M10 --> M11[Model 1.1 <br/> Regularized Baseline]
-        M11 --> M12[Model 1.2 <br/> Deep Dropout CNN]
-        M12 --> M13[Model 1.3 <br/> Multi-Scale Parallel CNN]
+    %% Column 2: Blur & Stream Routing
+    subgraph Prep [Blur & Routing]
+        direction TB
+        PreprocessBlur[Gaussian Blur<br/>Kernels 7, 11, 15]
+        S1_In([Stream A: Clean])
+        S2_In([Stream B: Blurred])
+        S3_In([Stream C: RL Bandits])
     end
-    class S1,M10,M11,M12,M13 clean;
 
-    %% Stream 2: Blurred Models
-    subgraph S2 [Stream B: Blurred Data CNNs]
-        Stream2 --> M20[Model 2.0 <br/> Simple 5x5 Kernel CNN]
-        M20 --> M21[Model 2.1 <br/> Resizing & Upscaling CNN]
-        M21 --> M22[Model 2.2 <br/> L2-Regularized Spatial CNN]
-        M22 --> M34[Model 3.4 <br/> Frozen ResNet50 Transfer]
-        M34 --> M35[Model 3.5 <br/> Fine-Tuned EfficientNetB0]
+    %% Column 3: Model Streams (Horizontal progressions)
+    subgraph Models [Model Streams]
+        direction TB
+
+        subgraph S1 [Stream A: Clean Data CNNs]
+            direction LR
+            M10[1.0 Simple Conv] --> M11[1.1 Regularized] --> M12[1.2 Deep Dropout] --> M13[1.3 Multi-Scale CNN]
+        end
+
+        subgraph S2 [Stream B: Blurred Data CNNs]
+            direction LR
+            M20[2.0 5x5 CNN] --> M21[2.1 Upscaling CNN] --> M22[2.2 L2 Spatial CNN] --> M34[3.4 ResNet50] --> M35[3.5 EfficientNetB0]
+        end
+
+        subgraph S3 [Stream C: RL Contextual Bandits]
+            direction LR
+            M30[3.0 Vanilla PG] --> M31[3.1 High-Reward PG] --> M32[3.2 High-Penalty PG] --> M33[3.3 Clean PG RL]
+        end
     end
-    class S2,M20,M21,M22,M34,M35 blur;
 
-    %% Stream 3: Reinforcement Learning Models
-    subgraph S3 [Stream C: Reinforcement Learning Contextual Bandits]
-        Stream3 --> M30[Model 3.0 <br/> Vanilla REINFORCE Policy Gradient]
-        M30 --> M31[Model 3.1 <br/> High-Reward REINFORCE PG]
-        M31 --> M32[Model 3.2 <br/> High-Penalty REINFORCE PG]
-        M32 --> M33[Model 3.3 <br/> Clean Baseline PG RL]
+    %% Column 4: Convergence & Output
+    subgraph Evaluation [Final Output & Analysis]
+        direction TB
+        Eval[Metrics & History Plots] --> Match[Val / Test Loss & Accuracy] --> Report[Interactive State Predictor]
     end
-    class S3,M30,M31,M32,M33 rl;
 
-    %% Convergence
-    M13 --> Eval[Model Performance Metrics & History Plots]
+    %% Connections
+    C --> S1_In
+    C --> PreprocessBlur
+    PreprocessBlur --> S2_In
+    C --> S3_In
+    PreprocessBlur --> S3_In
+
+    S1_In --> M10
+    S2_In --> M20
+    S3_In --> M30
+
+    M13 --> Eval
     M22 --> Eval
     M35 --> Eval
     M33 --> Eval
 
-    subgraph Evaluation [Final Output & Analysis]
-        Eval --> Match[Validation/Test Loss & Accuracy Evaluation]
-        Match --> Report[Interactive License Plate State Predictor]
-    end
+    class P0,A,B,C,D data;
+    class PreprocessBlur blur;
+    class S1_In,S1,M10,M11,M12,M13 clean;
+    class S2_In,S2,M20,M21,M22,M34,M35 blur;
+    class S3_In,S3,M30,M31,M32,M33 rl;
     class Evaluation,Eval,Match,Report summary;
 ```
 
